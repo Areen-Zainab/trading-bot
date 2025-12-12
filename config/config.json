@@ -1,0 +1,22 @@
+{
+  "binance": {
+    "api_key": "gxRWFdpejxjws8iCR0XVqQokNZO3Uf4A0eHDjYMq1yDLk4ZIJPinj9t57hRD0d2P",
+    "api_secret": "EHAWYCVtACW8U6ccmkOgnYp5cm34vhb9ZUQ1TA1RJw75KUmv79LthDs1fNT2Ofsh",
+    "testnet": true,
+    "base_url": "https://testnet.binance.vision"
+  },
+  "webhook": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "secret_key": "your-webhook-secret-key"
+  },
+  "trading": {
+    "default_symbol": "BTCUSDT",
+    "default_quantity": 0.001,
+    "max_positions": 1
+  },
+  "logging": {
+    "trade_history_file": "logs/trades.csv",
+    "webhook_log_file": "logs/webhook.log"
+  }
+}

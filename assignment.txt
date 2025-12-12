@@ -1,0 +1,141 @@
+Assignment 4: Build a Crypto Trading Bot Using TradingView Webhooks and Python (Demo Trading Only)
+
+You are required to develop a fully automated trading bot using the following components:
+
+1. TradingView + Pine Script
+
+Write a Pine Script strategy or indicator that generates Buy and Sell signals.
+
+Signals should be based on technical indicators (example: RSI, EMA crossover, MACD, Bollinger Bands, etc.).
+
+Configure TradingView alerts to fire when your script triggers Buy/Sell conditions.
+
+
+2. Webhook Integration
+
+Set up a webhook alert URL in TradingView.
+
+Alerts must send a JSON payload to your Python webhook server.
+
+
+3. Python Bot (Server + Trade Execution)
+
+Implement a Python backend using Flask or FastAPI.
+
+The server will:
+
+Receive the webhook (Buy/Sell) from TradingView
+
+Parse the JSON payload
+
+Execute demo trades on an exchange API (example: Binance Testnet, OKX Demo, Bybit Testnet)
+
+
+
+Only testnet keys are allowed—strictly no real trading.
+
+
+---
+
+Requirements
+
+A. Pine Script (TradingView)
+
+Your script must include:
+
+Strategy logic
+
+Buy/Sell conditions
+
+Alert messages with JSON (e.g. {"signal": "buy"})
+
+Signal plotting on the chart
+
+
+B. Python Webhook Server
+
+Your Python script must:
+
+Listen for POST requests from TradingView
+
+Log incoming alerts
+
+Trigger demo trades (market orders) on the testnet exchange
+
+Store trade history locally (CSV or JSON)
+
+
+C. Testnet Exchange Integration
+
+Students must:
+
+Use testnet API keys only
+
+Place demo market buy/sell orders
+
+Implement simple error handling (e.g., no balance, invalid signal)
+
+
+D. Documentation Report (2–4 pages)
+
+Must include:
+
+1. Overview of trading strategy
+
+
+2. Explanation of Pine Script logic
+
+
+3. Webhook workflow diagram
+
+
+4. Python code explanation
+
+
+5. Screenshots of:
+
+TradingView bot signals
+
+Webhook logs
+
+Testnet trade confirmations
+
+
+6. Conclusion: performance summary + improvements
+
+
+---
+
+Deliverables
+
+Submit the following:
+
+1. Pine Script (.txt)
+
+
+2. Python code (.py)
+
+
+3. Diagram of system flow (TradingView → Webhook → Python → Exchange testnet)
+
+
+4. Screenshots proving the bot executed demo trades
+
+
+5. Report in PDF
+
+
+
+
+---
+
+Grading Rubric (100 Marks)
+
+Component Marks
+
+Pine Script logic & correctness 20
+Webhook integration 15
+Python webhook server 20
+Demo trade execution on testnet 20
+Documentation report 20
+Creativity & error handling 5

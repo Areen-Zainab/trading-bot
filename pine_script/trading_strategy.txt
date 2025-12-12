@@ -1,0 +1,72 @@
+//@version=5
+strategy("RSI EMA Trading Bot", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+
+// Input parameters
+rsi_length = input.int(14, title="RSI Length", minval=1)
+rsi_oversold = input.int(30, title="RSI Oversold Level", minval=1, maxval=50)
+rsi_overbought = input.int(70, title="RSI Overbought Level", minval=50, maxval=100)
+ema_fast = input.int(9, title="Fast EMA Period", minval=1)
+ema_slow = input.int(21, title="Slow EMA Period", minval=1)
+
+// Calculate indicators
+rsi = ta.rsi(close, rsi_length)
+ema_fast_line = ta.ema(close, ema_fast)
+ema_slow_line = ta.ema(close, ema_slow)
+
+// Plot indicators
+plot(ema_fast_line, color=color.blue, title="Fast EMA", linewidth=2)
+plot(ema_slow_line, color=color.red, title="Slow EMA", linewidth=2)
+
+// RSI levels
+hline(rsi_overbought, "RSI Overbought", color=color.red, linestyle=hline.style_dashed)
+hline(rsi_oversold, "RSI Oversold", color=color.green, linestyle=hline.style_dashed)
+
+// Trading conditions
+ema_bullish = ema_fast_line > ema_slow_line
+ema_bearish = ema_fast_line < ema_slow_line
+rsi_buy_signal = rsi < rsi_oversold and rsi[1] >= rsi_oversold
+rsi_sell_signal = rsi > rsi_overbought and rsi[1] <= rsi_overbought
+
+// Entry conditions
+long_condition = ema_bullish and rsi_buy_signal and strategy.position_size == 0
+short_condition = ema_bearish and rsi_sell_signal and strategy.position_size == 0
+
+// Exit conditions
+long_exit = rsi > rsi_overbought or ema_bearish
+short_exit = rsi < rsi_oversold or ema_bullish
+
+// Execute trades
+if long_condition
+    strategy.entry("Long", strategy.long)
+    alert('{"signal": "buy", "symbol": "' + syminfo.ticker + '", "price": ' + str.tostring(close) + ', "timestamp": "' + str.tostring(timenow) + '", "rsi": ' + str.tostring(rsi) + '}', alert.freq_once_per_bar)
+
+if short_condition
+    strategy.entry("Short", strategy.short)
+    alert('{"signal": "sell", "symbol": "' + syminfo.ticker + '", "price": ' + str.tostring(close) + ', "timestamp": "' + str.tostring(timenow) + '", "rsi": ' + str.tostring(rsi) + '}', alert.freq_once_per_bar)
+
+if long_exit and strategy.position_size > 0
+    strategy.close("Long")
+    alert('{"signal": "close_long", "symbol": "' + syminfo.ticker + '", "price": ' + str.tostring(close) + ', "timestamp": "' + str.tostring(timenow) + '", "rsi": ' + str.tostring(rsi) + '}', alert.freq_once_per_bar)
+
+if short_exit and strategy.position_size < 0
+    strategy.close("Short")
+    alert('{"signal": "close_short", "symbol": "' + syminfo.ticker + '", "price": ' + str.tostring(close) + ', "timestamp": "' + str.tostring(timenow) + '", "rsi": ' + str.tostring(rsi) + '}', alert.freq_once_per_bar)
+
+// Plot signals
+plotshape(long_condition, title="Buy Signal", location=location.belowbar, style=shape.labelup, size=size.normal, color=color.green, text="BUY")
+plotshape(short_condition, title="Sell Signal", location=location.abovebar, style=shape.labeldown, size=size.normal, color=color.red, text="SELL")
+plotshape(long_exit and strategy.position_size > 0, title="Close Long", location=location.abovebar, style=shape.xcross, size=size.small, color=color.orange)
+plotshape(short_exit and strategy.position_size < 0, title="Close Short", location=location.belowbar, style=shape.xcross, size=size.small, color=color.orange)
+
+// Display current values in a table
+var table info_table = table.new(position.top_right, 2, 4, bgcolor=color.white, border_width=1)
+if barstate.islast
+    table.cell(info_table, 0, 0, "RSI", text_color=color.black, bgcolor=color.gray)
+    table.cell(info_table, 1, 0, str.tostring(rsi, "#.##"), text_color=color.black)
+    table.cell(info_table, 0, 1, "Fast EMA", text_color=color.black, bgcolor=color.gray)
+    table.cell(info_table, 1, 1, str.tostring(ema_fast_line, "#.####"), text_color=color.black)
+    table.cell(info_table, 0, 2, "Slow EMA", text_color=color.black, bgcolor=color.gray)
+    table.cell(info_table, 1, 2, str.tostring(ema_slow_line, "#.####"), text_color=color.black)
+    table.cell(info_table, 0, 3, "Position", text_color=color.black, bgcolor=color.gray)
+    table.cell(info_table, 1, 3, strategy.position_size > 0 ? "LONG" : strategy.position_size < 0 ? "SHORT" : "NONE", 
+               text_color=strategy.position_size > 0 ? color.green : strategy.position_size < 0 ? color.red : color.black)
