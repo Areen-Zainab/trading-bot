@@ -1,11 +1,15 @@
 import json
 import logging
+import os
 from binance.client import Client
 from binance.exceptions import BinanceAPIException, BinanceOrderException
 from datetime import datetime
 
 class BinanceTestnetClient:
     def __init__(self, config_path='config/config.json'):
+        # Handle both running from root and from python_bot directory
+        if not os.path.exists(config_path):
+            config_path = '../config/config.json'
         """Initialize Binance testnet client with configuration"""
         with open(config_path, 'r') as f:
             self.config = json.load(f)

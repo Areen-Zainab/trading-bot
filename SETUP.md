@@ -41,7 +41,7 @@ pip install -r requirements.txt
 ## Step 4: Test Exchange Connection
 
 ```bash
-python exchange_client.py
+python python_bot/exchange_client.py
 ```
 
 Expected output:

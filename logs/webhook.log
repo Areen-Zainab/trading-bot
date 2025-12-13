@@ -11,3 +11,163 @@
 2025-12-12 16:34:41,838 - werkzeug - INFO - 192.168.18.96 - - [12/Dec/2025 16:34:41] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
 2025-12-12 16:36:46,530 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:36:46] "GET / HTTP/1.1" 200 -
 2025-12-12 16:36:46,683 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:36:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-12 16:44:20,832 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:44:20] "[31m[1mGET /test HTTP/1.1[0m" 405 -
+2025-12-12 16:44:25,443 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:44:25] "GET / HTTP/1.1" 200 -
+2025-12-12 16:57:36,733 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:57:36] "GET / HTTP/1.1" 200 -
+2025-12-12 16:57:37,607 - werkzeug - INFO - 127.0.0.1 - - [12/Dec/2025 16:57:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-13 14:25:29,104 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.18.96:5000
+2025-12-13 14:25:29,106 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-13 14:42:43,957 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://192.168.18.96:80
+2025-12-13 14:42:43,958 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-13 14:43:38,506 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:43:38] "GET / HTTP/1.1" 200 -
+2025-12-13 14:43:38,628 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:43:38] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+{"timestamp": "2025-12-13T14:48:37.802098", "type": "webhook_received", "data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2024-01-01T12:00:00Z"}}
+{"timestamp": "2025-12-13T14:48:37.802505", "type": "trade_execution", "signal_data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2024-01-01T12:00:00Z"}, "execution_result": {"success": true, "order": {"orderId": "12345", "side": "BUY", "executedQty": "0.001"}, "price": 45000}}
+2025-12-13 14:51:41,827 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:51:41] "GET /status HTTP/1.1" 200 -
+{"timestamp": "2025-12-13T14:51:43.866224", "type": "webhook_received", "data": {"signal": "buy", "symbol": "BTCUSDT", "price": 90000.5, "timestamp": "2025-12-13T14:51:41.829717", "rsi": 25.5}}
+2025-12-13 14:51:43,867 - __main__ - INFO - Received webhook: {'signal': 'buy', 'symbol': 'BTCUSDT', 'price': 90000.5, 'timestamp': '2025-12-13T14:51:41.829717', 'rsi': 25.5}
+2025-12-13 14:51:45,235 - exchange_client - INFO - Market order placed: BUY 0.001 BTCUSDT at ~$90502.14
+{"timestamp": "2025-12-13T14:51:45.235832", "type": "trade_execution", "signal_data": {"signal": "buy", "symbol": "BTCUSDT", "price": 90000.5, "timestamp": "2025-12-13T14:51:41.829717", "rsi": 25.5}, "execution_result": {"success": true, "order": {"symbol": "BTCUSDT", "orderId": 11450752, "orderListId": -1, "clientOrderId": "Re2alUQc037HhbAeBRRDrR", "transactTime": 1765619505326, "price": "0.00000000", "origQty": "0.00100000", "executedQty": "0.00100000", "origQuoteOrderQty": "0.00000000", "cummulativeQuoteQty": "90.49723000", "status": "FILLED", "timeInForce": "GTC", "type": "MARKET", "side": "BUY", "workingTime": 1765619505326, "fills": [{"price": "90497.23000000", "qty": "0.00100000", "commission": "0.00000000", "commissionAsset": "BTC", "tradeId": 4382860}], "selfTradePreventionMode": "EXPIRE_MAKER"}, "price": 90502.14, "timestamp": "2025-12-13T14:51:45.235806"}}
+2025-12-13 14:51:45,238 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:51:45] "POST /webhook HTTP/1.1" 200 -
+{"timestamp": "2025-12-13T14:51:50.266712", "type": "webhook_received", "data": {"signal": "sell", "symbol": "BTCUSDT", "price": 91000.75, "timestamp": "2025-12-13T14:51:41.829746", "rsi": 75.2}}
+2025-12-13 14:51:50,268 - __main__ - INFO - Received webhook: {'signal': 'sell', 'symbol': 'BTCUSDT', 'price': 91000.75, 'timestamp': '2025-12-13T14:51:41.829746', 'rsi': 75.2}
+2025-12-13 14:51:51,157 - exchange_client - INFO - Market order placed: SELL 0.001 BTCUSDT at ~$90497.23
+{"timestamp": "2025-12-13T14:51:51.157511", "type": "trade_execution", "signal_data": {"signal": "sell", "symbol": "BTCUSDT", "price": 91000.75, "timestamp": "2025-12-13T14:51:41.829746", "rsi": 75.2}, "execution_result": {"success": true, "order": {"symbol": "BTCUSDT", "orderId": 11450773, "orderListId": -1, "clientOrderId": "ahJHvXepputdrulyc1fIy4", "transactTime": 1765619511180, "price": "0.00000000", "origQty": "0.00100000", "executedQty": "0.00100000", "origQuoteOrderQty": "0.00000000", "cummulativeQuoteQty": "90.49722000", "status": "FILLED", "timeInForce": "GTC", "type": "MARKET", "side": "SELL", "workingTime": 1765619511180, "fills": [{"price": "90497.22000000", "qty": "0.00100000", "commission": "0.00000000", "commissionAsset": "USDT", "tradeId": 4382861}], "selfTradePreventionMode": "EXPIRE_MAKER"}, "price": 90497.23, "timestamp": "2025-12-13T14:51:51.157498"}}
+2025-12-13 14:51:51,160 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:51:51] "POST /webhook HTTP/1.1" 200 -
+2025-12-13 14:51:58,274 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:51:58] "GET /trades?limit=5 HTTP/1.1" 200 -
+2025-12-13 14:58:23,165 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:58:23] "GET /status HTTP/1.1" 200 -
+{"timestamp": "2025-12-13T14:58:25.215902", "type": "webhook_received", "data": {"signal": "buy", "symbol": "BTCUSDT", "price": 90000.5, "timestamp": "2025-12-13T14:58:23.171360", "rsi": 25.5}}
+2025-12-13 14:58:25,217 - __main__ - INFO - Received webhook: {'signal': 'buy', 'symbol': 'BTCUSDT', 'price': 90000.5, 'timestamp': '2025-12-13T14:58:23.171360', 'rsi': 25.5}
+2025-12-13 14:58:26,460 - exchange_client - INFO - Market order placed: BUY 0.001 BTCUSDT at ~$90426.62
+{"timestamp": "2025-12-13T14:58:26.461387", "type": "trade_execution", "signal_data": {"signal": "buy", "symbol": "BTCUSDT", "price": 90000.5, "timestamp": "2025-12-13T14:58:23.171360", "rsi": 25.5}, "execution_result": {"success": true, "order": {"symbol": "BTCUSDT", "orderId": 11452084, "orderListId": -1, "clientOrderId": "YJmOUR4rETtd1Eqan3rr4e", "transactTime": 1765619906554, "price": "0.00000000", "origQty": "0.00100000", "executedQty": "0.00100000", "origQuoteOrderQty": "0.00000000", "cummulativeQuoteQty": "90.42985000", "status": "FILLED", "timeInForce": "GTC", "type": "MARKET", "side": "BUY", "workingTime": 1765619906554, "fills": [{"price": "90429.85000000", "qty": "0.00100000", "commission": "0.00000000", "commissionAsset": "BTC", "tradeId": 4382989}], "selfTradePreventionMode": "EXPIRE_MAKER"}, "price": 90426.62, "timestamp": "2025-12-13T14:58:26.461357"}}
+2025-12-13 14:58:26,464 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:58:26] "POST /webhook HTTP/1.1" 200 -
+{"timestamp": "2025-12-13T14:58:31.503225", "type": "webhook_received", "data": {"signal": "sell", "symbol": "BTCUSDT", "price": 91000.75, "timestamp": "2025-12-13T14:58:23.171394", "rsi": 75.2}}
+2025-12-13 14:58:31,504 - __main__ - INFO - Received webhook: {'signal': 'sell', 'symbol': 'BTCUSDT', 'price': 91000.75, 'timestamp': '2025-12-13T14:58:23.171394', 'rsi': 75.2}
+2025-12-13 14:58:32,263 - exchange_client - INFO - Market order placed: SELL 0.001 BTCUSDT at ~$90429.85
+{"timestamp": "2025-12-13T14:58:32.264367", "type": "trade_execution", "signal_data": {"signal": "sell", "symbol": "BTCUSDT", "price": 91000.75, "timestamp": "2025-12-13T14:58:23.171394", "rsi": 75.2}, "execution_result": {"success": true, "order": {"symbol": "BTCUSDT", "orderId": 11452124, "orderListId": -1, "clientOrderId": "M6hjM3MZBOMqvsJyY6bmMY", "transactTime": 1765619912288, "price": "0.00000000", "origQty": "0.00100000", "executedQty": "0.00100000", "origQuoteOrderQty": "0.00000000", "cummulativeQuoteQty": "90.41635000", "status": "FILLED", "timeInForce": "GTC", "type": "MARKET", "side": "SELL", "workingTime": 1765619912288, "fills": [{"price": "90416.35000000", "qty": "0.00100000", "commission": "0.00000000", "commissionAsset": "USDT", "tradeId": 4382994}], "selfTradePreventionMode": "EXPIRE_MAKER"}, "price": 90429.85, "timestamp": "2025-12-13T14:58:32.264340"}}
+2025-12-13 14:58:32,267 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:58:32] "POST /webhook HTTP/1.1" 200 -
+2025-12-13 14:58:39,360 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 14:58:39] "GET /trades?limit=5 HTTP/1.1" 200 -
+2025-12-13 17:28:21,934 - __main__ - INFO - Successfully initialized exchange client and trade logger
+2025-12-13 17:28:22,482 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://192.168.18.96:80
+2025-12-13 17:28:22,482 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+{"timestamp": "2025-12-13T17:43:56.137140", "type": "webhook_received", "data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2024-01-01T12:00:00Z"}}
+{"timestamp": "2025-12-13T17:43:56.137523", "type": "trade_execution", "signal_data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2024-01-01T12:00:00Z"}, "execution_result": {"success": true, "order": {"orderId": "12345", "side": "BUY", "executedQty": "0.001"}, "price": 45000}}
+2025-12-13 17:44:59,854 - __main__ - INFO - Successfully initialized exchange client and trade logger
+2025-12-13 17:45:00,382 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://192.168.18.96:80
+2025-12-13 17:45:00,383 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-13 17:46:15,778 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:15] "GET /status HTTP/1.1" 200 -
+2025-12-13 17:46:18,317 - __main__ - INFO - Successfully initialized exchange client and trade logger
+2025-12-13 17:46:18,619 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:18] "GET /status HTTP/1.1" 200 -
+2025-12-13 17:46:18,822 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://192.168.18.96:80
+2025-12-13 17:46:18,822 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-13 17:46:20,210 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:20] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:46:21,033 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:21] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-13 17:46:41,271 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:41] "GET /status HTTP/1.1" 200 -
+2025-12-13 17:46:46,781 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:46] "GET /trades HTTP/1.1" 200 -
+2025-12-13 17:46:50,567 - __main__ - INFO - Processing test signal: {'signal': 'buy', 'symbol': 'BTCUSDT', 'price': 45000, 'timestamp': '2025-12-13T17:46:50.567379', 'rsi': 25, 'test': True}
+{"timestamp": "2025-12-13T17:46:50.567659", "type": "webhook_received", "data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2025-12-13T17:46:50.567379", "rsi": 25, "test": true}}
+2025-12-13 17:46:51,505 - exchange_client - INFO - Market order placed: BUY 0.001 BTCUSDT at ~$90311.32
+{"timestamp": "2025-12-13T17:46:51.505971", "type": "trade_execution", "signal_data": {"signal": "buy", "symbol": "BTCUSDT", "price": 45000, "timestamp": "2025-12-13T17:46:50.567379", "rsi": 25, "test": true}, "execution_result": {"success": true, "order": {"symbol": "BTCUSDT", "orderId": 11487872, "orderListId": -1, "clientOrderId": "Y032SIn7FAm5ZGImWFmIbe", "transactTime": 1765630011604, "price": "0.00000000", "origQty": "0.00100000", "executedQty": "0.00100000", "origQuoteOrderQty": "0.00000000", "cummulativeQuoteQty": "90.31132000", "status": "FILLED", "timeInForce": "GTC", "type": "MARKET", "side": "BUY", "workingTime": 1765630011604, "fills": [{"price": "90311.32000000", "qty": "0.00100000", "commission": "0.00000000", "commissionAsset": "BTC", "tradeId": 4387413}], "selfTradePreventionMode": "EXPIRE_MAKER"}, "price": 90311.32, "timestamp": "2025-12-13T17:46:51.505960"}}
+2025-12-13 17:46:51,507 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:51] "POST /test HTTP/1.1" 200 -
+2025-12-13 17:46:52,765 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:52] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:46:57,932 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:46:57] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:47:29,818 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:47:29] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:48:02,164 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:48:02] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:48:34,258 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:48:34] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:49:07,122 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:49:07] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:49:39,363 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:49:39] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:50:11,835 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:50:11] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:50:44,070 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:50:44] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:51:16,104 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:51:16] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:51:47,830 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:51:47] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:52:20,387 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:52:20] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:52:52,043 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:52:52] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:53:24,447 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:53:24] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:53:57,099 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:53:57] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:54:29,125 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:54:29] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:55:01,462 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:55:01] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:55:33,345 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:55:33] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:56:05,215 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:56:05] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:56:36,822 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:56:36] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:57:09,415 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:57:09] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:57:41,135 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:57:41] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:58:13,162 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:58:13] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:58:44,804 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:58:44] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:59:16,530 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:59:16] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 17:59:48,813 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 17:59:48] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:00:22,259 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:00:22] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:00:53,769 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:00:53] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:01:26,155 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:01:26] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:01:58,624 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:01:58] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:02:31,101 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:02:31] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:03:02,985 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:03:02] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:03:35,181 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:03:35] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:04:07,232 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:04:07] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:04:39,113 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:04:39] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:05:11,836 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:05:11] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:05:44,612 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:05:44] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:06:17,159 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:06:17] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:06:50,573 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:06:50] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:07:22,793 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:07:22] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:07:55,488 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:07:55] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:08:27,814 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:08:27] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:09:00,089 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:09:00] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:09:32,832 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:09:32] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:10:06,106 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:10:06] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:10:37,794 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:10:37] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:11:10,210 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:11:10] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:11:41,890 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:11:41] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:12:14,751 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:12:14] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:12:47,134 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:12:47] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:13:19,173 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:13:19] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:13:50,917 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:13:50] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:14:23,157 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:14:23] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:14:54,974 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:14:54] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:15:27,431 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:15:27] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:15:58,829 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:15:58] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:16:31,678 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:16:31] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:17:03,907 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:17:03] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:17:36,543 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:17:36] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:18:09,311 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:18:09] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:18:41,676 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:18:41] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:19:14,510 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:19:14] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:19:46,938 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:19:46] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:20:19,120 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:20:19] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:20:51,118 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:20:51] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:21:23,099 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:21:23] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:21:55,208 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:21:55] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:22:27,436 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:22:27] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:22:59,313 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:22:59] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:23:31,292 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:23:31] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:24:03,277 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:24:03] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:24:35,621 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:24:35] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:25:08,711 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:25:08] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:25:41,187 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:25:41] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:26:13,032 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:26:13] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:26:45,873 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:26:45] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:27:17,841 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:27:17] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:27:50,772 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:27:50] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:28:22,783 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:28:22] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:28:55,128 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:28:55] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:29:26,907 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:29:26] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:29:59,162 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:29:59] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:30:30,776 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:30:30] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:31:03,156 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:31:03] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:31:35,346 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:31:35] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:32:08,106 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:32:08] "GET /dashboard HTTP/1.1" 200 -
+2025-12-13 18:32:40,570 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2025 18:32:40] "GET /dashboard HTTP/1.1" 200 -

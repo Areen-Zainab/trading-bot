@@ -7,8 +7,8 @@
   },
   "webhook": {
     "host": "0.0.0.0",
-    "port": 5000,
-    "secret_key": "your-webhook-secret-key"
+    "port": 80,
+    "secret_key": "trading-bot-2024-secure-key"
   },
   "trading": {
     "default_symbol": "BTCUSDT",
